@@ -35,8 +35,8 @@ void main() async {
 // ติดเกิน 5 นาที: เปิด L02/README.md หัวข้อ 6 ใช้ prompt ข้อ 4 ถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
 // ------------------------------------------------------------
 Future<List<String>> fetchProductNames() async {
-  // TODO ข้อ 4
-  return [];
+  await Future.delayed(const Duration(seconds: 2));
+  return ['เมาส์ไร้สาย', 'แล็ปท็อป', 'คีย์บอร์ด'];
 }
 
 // ------------------------------------------------------------
@@ -56,6 +56,13 @@ Future<List<String>> fetchProductNames() async {
 // ติดเกิน 5 นาที: เปิด L02/README.md หัวข้อ 6 ใช้ prompt ข้อ 5 ถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
 // ------------------------------------------------------------
 Future<String> safeFetch({required bool shouldFail}) async {
-  // TODO ข้อ 5
-  return '';
+  try {
+    if (shouldFail) {
+      throw Exception('เครือข่ายขัดข้อง');
+    }
+    final item = await fetchProductNames();
+    return 'โหลดสำเร็จ: ${item.length} รายการ';
+  } catch (e) {
+    return 'โหลดไม่สำเร็จ: $e';
+  }
 }

@@ -1,6 +1,6 @@
 // ============================================================
 // L02 · Lab ส่วนที่ 1 — OOP ใน Dart (L02/week02_oop.dart)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: นาย สาธิต สายชู  รหัสนักศึกษา: 2413110764
 // ============================================================
 //
 // รันใน terminal ของ VS Code (โฟลเดอร์นอกสุดของ repo):
@@ -19,6 +19,7 @@ void main() {
   print('--- ข้อ 1 ---');
   final mouse = Product(id: 'p1', name: 'เมาส์ไร้สาย', price: 590);
   print(mouse);
+
   // ควรได้: Product(p1) เมาส์ไร้สาย 590.00 บาท
 
   // ===== ข้อ 2 — ทำข้อ 2 เสร็จแล้ว เลือก 6 บรรทัดข้างล่าง (print('--- ข้อ 2 ---') ถึง ส่งฟรี) › Ctrl + / =====
@@ -64,8 +65,18 @@ void main() {
 // ------------------------------------------------------------
 class Product {
   // TODO ข้อ 1: ประกาศ field ทั้ง 4 ตัว (ใช้ final)
+  final String id;
+  final String name;
+  final double price;
+  final int stock;
 
   // TODO ข้อ 1: เขียน constructor แบบ named parameter
+  Product({
+    required this.id,
+    required this.name,
+    required this.price,
+    this.stock = 0,
+  });
 
   // ------------------------------------------------------------
   // ข้อ 2 — getter 1 ตัว + method 1 ตัว
@@ -82,10 +93,15 @@ class Product {
   // ติดเกิน 5 นาที: เปิด L02/README.md หัวข้อ 6 ใช้ prompt ข้อ 2 ถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
   // ------------------------------------------------------------
   // TODO ข้อ 2: เขียน getter isInStock
+  bool get isInStock => stock > 0 ;
 
   // TODO ข้อ 2: เขียน method shippingLabel()
+  String shippingLabel(){
+    return price > 1000 ? 'ส่งฟรี' : 'ค่าส่ง 50 บาท' ;
+  }
 
   // TODO ข้อ 1: override toString()
+  String toString() => 'Product($id) $name ${price.toStringAsFixed(2)} บาท';
 }
 
 // ------------------------------------------------------------
@@ -103,7 +119,26 @@ class Product {
 // ติดเกิน 5 นาที: เปิด L02/README.md หัวข้อ 6 ใช้ prompt ข้อ 3 ถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
 //
 // ขั้นแรก: เลือก 3 บรรทัดข้างล่างนี้ › Ctrl + / ให้ // หายไป แล้วเขียนต่อแทน // TODO
-// ------------------------------------------------------------
-// class Book extends Product {
-//   // TODO ข้อ 3
+
+class Book extends Product{
+    final String author;
+    Book({
+        required super.id,
+        required super.name,
+        required super.price,
+        super.stock,
+        required this.author,
+    });
+
+    String toString() => 'ส่งฟรีทุกกรณี';
+}
+
+final book = Book(
+    id: 'B1',
+    name: 'เรียน Flutter ใน 14 สัปดาห์',
+    price: 450,
+    stock: 10,
+    author: 'สมชาย',
+  );
+
 // }
