@@ -1,6 +1,6 @@
 // ============================================================
 // L03 · Lab ส่วนที่ 1 — ประกอบหน้า Login (ข้อ 1–3)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: นาย สาธิต สายชู  รหัสนักศึกษา: 2413110764
 // ============================================================
 //
 // ก่อนเริ่ม: เปิด lib/main.dart แก้เป็น  const int kScreen = 2;  › Ctrl + S › กด R ใน terminal
@@ -30,7 +30,7 @@ class LoginScreen extends StatelessWidget {
         child: Padding(
           // TODO 1.1  เว้นขอบซ้าย-ขวาทั้งหน้า 24
           //   เปลี่ยน EdgeInsets.zero เป็น  const EdgeInsets.symmetric(horizontal: 24)
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             // ลูกทุกตัวใน Column นี้จะกว้างเต็มความกว้าง (stretch)
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -40,6 +40,8 @@ class LoginScreen extends StatelessWidget {
 
               // TODO 1.2  เว้นจากขอบบนลงมา 72  →  const SizedBox(height: 72),
 
+              const SizedBox(height: 72),
+
               // TODO 1.3  โลโก้สี่เหลี่ยม 72 × 72 มุมโค้ง 20 พื้นสี AppColors.primary
               //   ข้างในเป็นตัวอักษร 'MR' (style: AppText.logo) อยู่กลางกล่อง
               //   ระวัง: Column นี้ stretch อยู่ ถ้าใส่ Container เฉยๆ จะกว้างเต็มจอ
@@ -48,10 +50,29 @@ class LoginScreen extends StatelessWidget {
               //          decoration: BoxDecoration( color: ..., borderRadius: BorderRadius.circular(20) ),
               //          child: ... )
 
+                Center(
+                  child: Container(
+                    width: 72,
+                     height: 72,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text('MR', style: AppText.logo),
+                  ),
+                ),
+
               // TODO 1.4  ชื่อแอปและข้อความใต้ชื่อ (subtitle) อยู่กึ่งกลาง
               //   เว้น 20 → 'MeetRoom' (style: AppText.title)
               //   เว้น 8  → 'จองห้องประชุมของคณะ' (style: AppText.subtitle)
               //   ใบ้: ข้อความกึ่งกลางใช้  textAlign: TextAlign.center
+
+              const SizedBox(height: 20),
+                Text('MeetRoom', style: AppText.title, textAlign: TextAlign.center),
+              const SizedBox(height: 8),
+                Text('จองห้องประชุมของคณะ',
+                style: AppText.subtitle, textAlign: TextAlign.center),
 
               // ===== ข้อ 2 — ช่องกรอก 2 ช่อง ==========================
               // ท่าที่ใช้ซ้ำจากหน้าฝึก: Container + padding (ขั้น 3) · Row (ขั้น 4) · Align แก้ปัญหา stretch (ขั้น 6)
