@@ -85,11 +85,46 @@ class LoginScreen extends StatelessWidget {
               //                     → เว้น 10 → 'you@tni.ac.th' (style: AppText.hint)
               //   ใบ้: เส้นขอบเขียนว่า  border: Border.all(color: AppColors.border, width: 1.5)
 
+              const SizedBox(height: 40),
+              Text('อีเมล', style: AppText.label),
+              const SizedBox(height: 8),
+                Container(
+                  height: 52,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.border, width: 1.5),
+                    borderRadius: BorderRadius.circular(10),
+                ),
+
               // TODO 2.2  ช่องรหัสผ่าน หน้าตาเหมือนช่องอีเมล (ก๊อปจาก 2.1 มาแก้ได้)
               //   เว้น 16 → ป้าย 'รหัสผ่าน' → ไอคอน Icons.lock_outline → ข้อความ '••••••••'
 
+              const SizedBox(height: 16),
+              Text('รหัสผ่าน', style: AppText.label),
+              const SizedBox(height: 8),
+                Container(
+                  height: 52,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.border, width: 1.5),
+    b               orderRadius: BorderRadius.circular(10),
+                    ),
+                  child: Row(
+                children: [
+                  Icon(Icons.lock_outline, size: 18, color: AppColors.muted),
+                  const SizedBox(width: 10),
+                  Text('•••••••', style: AppText.hint),
+                  ],
+                  ),
+                ),
+
               // TODO 2.3  'ลืมรหัสผ่าน?' ชิดขวา (style: AppText.link) เว้นจากช่องบน 12
               //   ระวัง: Column stretch อยู่ จัดชิดขวาต้องครอบ  Align(alignment: Alignment.centerRight, child: ...)
+              const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Text('ลืมรหัสผ่าน?', style: AppText.link),
+                ),
 
               // ===== ข้อ 3 — ปุ่มและบรรทัดล่างสุด ======================
               // ท่าที่ใช้ซ้ำจากหน้าฝึก: Expanded (ขั้น 5) · Row จัดกลาง (ขั้น 4) · Spacer (สไลด์หน้า 27)
